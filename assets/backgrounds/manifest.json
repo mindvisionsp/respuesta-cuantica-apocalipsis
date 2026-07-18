@@ -1,0 +1,12 @@
+{
+  "nativeSize": { "width": 1672, "height": 941 },
+  "gameSize": { "width": 960, "height": 540 },
+  "backgrounds": [
+    { "id": "local-ensayo", "usage": ["intro", "character-selection"] },
+    { "id": "nivel-1-afueras", "usage": ["level-1", "boss-1"] },
+    { "id": "nivel-2-parque", "usage": ["level-2", "boss-2"] },
+    { "id": "nivel-3-comercial", "usage": ["level-3", "boss-3"] },
+    { "id": "nivel-4-sala-exterior", "usage": ["title", "level-4", "final-boss"] },
+    { "id": "sala-interior-final", "usage": ["ending", "credits"] }
+  ]
+}

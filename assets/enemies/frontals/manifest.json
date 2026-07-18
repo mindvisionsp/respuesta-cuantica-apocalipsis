@@ -1,0 +1,14 @@
+{
+  "style": "16-bit arcade pixel art",
+  "facing": "three-quarter frontal, slightly right",
+  "transparentDirectory": "transparent",
+  "chromaSourceDirectory": "source",
+  "enemies": [
+    { "id": "punky-mutante", "level": 1, "weapon": "chain" },
+    { "id": "fan-zombie", "level": 2, "weapon": "acid tentacle and poster" },
+    { "id": "portero-mutante", "level": 3, "weapon": "mutated fists" },
+    { "id": "camarero-zombie", "level": 3, "weapon": "radioactive beer and tray" },
+    { "id": "punky-elite", "level": 4, "weapon": "amplifier armor" },
+    { "id": "tecnico-sonido-zombie", "level": 4, "weapon": "spiked audio cable" }
+  ]
+}

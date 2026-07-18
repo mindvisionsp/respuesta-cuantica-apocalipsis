@@ -1,0 +1,10 @@
+{
+  "radioactiveOrb": {
+    "file": "transparent/radioactive-orb-grid.png",
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "fps": 12,
+    "order": "left-to-right, top-to-bottom"
+  }
+}

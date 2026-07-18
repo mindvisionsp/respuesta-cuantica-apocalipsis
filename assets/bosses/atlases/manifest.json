@@ -1,0 +1,18 @@
+{
+  "columns": 8,
+  "rows": 6,
+  "animations": {
+    "idle": { "row": 0, "frames": 8, "fps": 3.5 },
+    "move": { "row": 1, "frames": 8, "fps": 8 },
+    "attack": { "row": 2, "frames": 8, "fps": 11 },
+    "special": { "row": 3, "frames": 8, "fps": 10 },
+    "hurt": { "row": 4, "frames": 8, "fps": 7 },
+    "knockout": { "row": 5, "frames": 8, "fps": 5 }
+  },
+  "atlases": [
+    "don-rafael",
+    "fans-fusionadas",
+    "aaron-promotor",
+    "oppenheimer-cuantico"
+  ]
+}
