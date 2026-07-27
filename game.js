@@ -17,17 +17,80 @@
   const joystickKnob = document.querySelector("#joystick-knob");
   const specialButton = document.querySelector("#special-button");
   const tapHint = document.querySelector("#tap-hint");
+  const gameShell = document.querySelector("#game-shell");
+  const fullscreenButton = document.querySelector("#fullscreen-button");
 
   let mobileMode = false;
+  let fullscreenFallbackAccepted = false;
+  let wasLandscape = matchMedia("(orientation: landscape)").matches;
+  const localMobileTest = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) &&
+    new URLSearchParams(location.search).has("mobile-test");
+
+  function fullscreenElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+
+  function isStandaloneDisplay() {
+    return matchMedia("(display-mode: fullscreen)").matches ||
+      matchMedia("(display-mode: standalone)").matches ||
+      navigator.standalone === true;
+  }
+
+  function updateFullscreenPrompt() {
+    const landscape = matchMedia("(orientation: landscape)").matches;
+    if (landscape && !wasLandscape) fullscreenFallbackAccepted = false;
+    wasLandscape = landscape;
+    const needsFullscreen = mobileMode && landscape && !fullscreenElement() &&
+      !isStandaloneDisplay() && !fullscreenFallbackAccepted;
+    document.body.classList.toggle("fullscreen-prompt", needsFullscreen);
+  }
+
   function detectMobileMode() {
     const userAgentMobile = navigator.userAgentData?.mobile === true || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
     const touchSizedScreen = (navigator.maxTouchPoints || 0) > 0 && Math.min(screen.width, screen.height) <= 1024;
-    mobileMode = userAgentMobile || touchSizedScreen;
+    mobileMode = localMobileTest || userAgentMobile || touchSizedScreen;
     document.body.classList.toggle("mobile-mode", mobileMode);
+    updateFullscreenPrompt();
   }
+
+  async function enterMobileFullscreen() {
+    if (!mobileMode) return;
+    initAudio();
+    const target = document.documentElement;
+    const requestFullscreen = target.requestFullscreen || target.webkitRequestFullscreen ||
+      gameShell.requestFullscreen || gameShell.webkitRequestFullscreen;
+    try {
+      if (requestFullscreen) {
+        await requestFullscreen.call(
+          target.requestFullscreen || target.webkitRequestFullscreen ? target : gameShell,
+          { navigationUI: "hide" }
+        );
+        if (screen.orientation?.lock && matchMedia("(orientation: landscape)").matches) {
+          screen.orientation.lock("landscape").catch(() => {});
+        }
+      } else {
+        fullscreenFallbackAccepted = true;
+      }
+    } catch {
+      // iPhone Safari may not expose fullscreen for regular page elements.
+      // Dynamic viewport units and this fallback still maximize the visible game.
+      fullscreenFallbackAccepted = true;
+    }
+    scrollTo(0, 1);
+    updateFullscreenPrompt();
+  }
+
   detectMobileMode();
-  addEventListener("resize", detectMobileMode);
-  addEventListener("orientationchange", detectMobileMode);
+  addEventListener("resize", detectMobileMode, { passive: true });
+  addEventListener("orientationchange", () => {
+    setTimeout(() => {
+      detectMobileMode();
+      scrollTo(0, 1);
+    }, 120);
+  }, { passive: true });
+  document.addEventListener("fullscreenchange", updateFullscreenPrompt);
+  document.addEventListener("webkitfullscreenchange", updateFullscreenPrompt);
+  fullscreenButton.addEventListener("click", enterMobileFullscreen);
 
   const CHARACTERS = [
     { name: "VÍCTOR", role: "EL CANTANTE", weapon: "PIE DE MICRO", special: "FEEDBACK SÓNICO", color: "#e9edf5", accent: "#38f6ff", speed: 185, power: 18, range: 74 },

@@ -26,10 +26,18 @@
       <button id="mute" type="button" aria-label="Activar o silenciar sonido">SONIDO: SÍ</button>
     </main>
 
-    <section id="orientation-lock" role="dialog" aria-modal="true" aria-label="Gira el dispositivo">
+    <section id="orientation-lock" role="dialog" aria-modal="true" aria-label="Preparar pantalla de juego">
       <div class="phone-turn" aria-hidden="true">▯</div>
-      <h1>GIRA EL MÓVIL</h1>
-      <p>EL CONCIERTO DEL APOCALIPSIS<br />SE JUEGA EN HORIZONTAL</p>
+      <div class="orientation-copy">
+        <h1>GIRA EL MÓVIL</h1>
+        <p>EL CONCIERTO DEL APOCALIPSIS<br />SE JUEGA EN HORIZONTAL</p>
+      </div>
+      <div class="fullscreen-copy">
+        <h1>PANTALLA COMPLETA</h1>
+        <p>PARA QUE NADA TAPE EL ESCENARIO</p>
+      </div>
+      <button id="fullscreen-button" type="button">TOCA PARA CONTINUAR</button>
+      <p id="fullscreen-note">EL NAVEGADOR PEDIRÁ PANTALLA COMPLETA</p>
     </section>
     <script src="game.js"></script>
   </body>
