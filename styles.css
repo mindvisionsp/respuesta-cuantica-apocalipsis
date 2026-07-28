@@ -1,0 +1,278 @@
+:root {
+  color-scheme: dark;
+  --acid: #9dff00;
+  --cyan: #38f6ff;
+  --pink: #ff397d;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+  background: #05060b;
+  font-family: "Courier New", monospace;
+  touch-action: none;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 20%, #18202d 0, #080912 44%, #020305 100%);
+}
+
+#game-shell {
+  position: relative;
+  width: min(100vw, 177.778dvh);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 0 80px #80ff001e;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  outline: none;
+}
+
+#game-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, #0000 0 3px, #0004 4px);
+  mix-blend-mode: multiply;
+  opacity: .45;
+}
+
+#mute {
+  position: absolute;
+  z-index: 5;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(10px, env(safe-area-inset-right));
+  padding: 7px 10px;
+  border: 2px solid #fff8;
+  border-radius: 0;
+  color: #fff;
+  background: #060813cc;
+  font: 700 clamp(9px, 1.4vw, 13px) "Courier New", monospace;
+}
+
+#touch-controls {
+  display: none;
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#joystick {
+  position: absolute;
+  left: max(18px, calc(env(safe-area-inset-left) + 10px));
+  bottom: max(15px, calc(env(safe-area-inset-bottom) + 8px));
+  width: clamp(94px, 24vh, 138px);
+  height: clamp(94px, 24vh, 138px);
+  border: 3px solid #ffffff66;
+  border-radius: 50%;
+  background: radial-gradient(circle, #18202ecc 0 24%, #080b16a8 25% 60%, #02040a80 61%);
+  box-shadow: inset 0 0 22px #000b, 0 0 18px #38f6ff22;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+#joystick::before,
+#joystick::after {
+  content: "";
+  position: absolute;
+  background: #ffffff20;
+  pointer-events: none;
+}
+
+#joystick::before { left: 50%; top: 10%; bottom: 10%; width: 2px; }
+#joystick::after { top: 50%; left: 10%; right: 10%; height: 2px; }
+
+.joystick-rings {
+  position: absolute;
+  inset: 17%;
+  border: 2px solid #38f6ff33;
+  border-radius: 50%;
+}
+
+#joystick-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 43%;
+  height: 43%;
+  border: 3px solid #c9ff7a99;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #bfff5a, #4c7924 48%, #15220d 100%);
+  box-shadow: 0 5px 12px #000b, inset 0 0 10px #fff5;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+  pointer-events: none;
+}
+
+#joystick.active { border-color: #a7ff32aa; box-shadow: inset 0 0 22px #000b, 0 0 25px #a7ff3244; }
+
+#tap-hint {
+  position: absolute;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  color: #ffffff77;
+  text-align: center;
+  font: 900 clamp(8px, 1.8vh, 12px) "Courier New", monospace;
+  line-height: 1.25;
+  text-shadow: 2px 2px #000;
+  opacity: 0;
+  transition: opacity .4s;
+}
+
+body.mobile-mode #tap-hint.visible { opacity: 1; }
+
+#special-button {
+  position: absolute;
+  right: max(22px, calc(env(safe-area-inset-right) + 12px));
+  bottom: max(22px, calc(env(safe-area-inset-bottom) + 10px));
+  width: clamp(72px, 19vh, 112px);
+  height: clamp(72px, 19vh, 112px);
+  padding: 0;
+  border: 4px solid #406069aa;
+  border-radius: 50%;
+  color: #70838a;
+  background:
+    conic-gradient(#38f6ff var(--charge, 0%), #17242b var(--charge, 0%)) border-box;
+  box-shadow: 0 6px 16px #000b, inset 0 0 0 7px #071016, inset 0 0 24px #000;
+  font: 900 clamp(38px, 10vh, 64px) "Courier New", monospace;
+  line-height: 1;
+  pointer-events: auto;
+  touch-action: none;
+  opacity: .72;
+  transition: filter .15s, transform .1s, color .15s, box-shadow .15s;
+}
+
+#special-button span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #071016e8;
+  transform: translateY(-1px);
+}
+
+#special-button.ready {
+  border-color: #dfff73;
+  color: #efffb2;
+  opacity: 1;
+  filter: brightness(1.18);
+  box-shadow: 0 0 15px #a7ff32, 0 0 34px #38f6ff99, inset 0 0 0 7px #071016, inset 0 0 22px #a7ff3266;
+  animation: special-ready 1s steps(2, end) infinite;
+}
+
+#special-button.active,
+#special-button:active { transform: scale(.9); }
+
+#special-button:disabled { pointer-events: none; }
+
+@keyframes special-ready {
+  50% { filter: brightness(1.55); }
+}
+
+#orientation-lock {
+  display: none;
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  background: radial-gradient(circle at 50% 42%, #19243a, #05060b 68%);
+  color: #fff;
+  text-align: center;
+  place-content: center;
+  justify-items: center;
+  pointer-events: auto;
+}
+
+#orientation-lock h1 {
+  margin: 16px 0 8px;
+  color: #a7ff32;
+  font-size: clamp(25px, 8vw, 45px);
+  text-shadow: 3px 3px #000;
+}
+
+#orientation-lock p {
+  margin: 0;
+  font-weight: 900;
+  font-size: clamp(12px, 3.8vw, 20px);
+  line-height: 1.5;
+}
+
+.fullscreen-copy,
+#fullscreen-button,
+#fullscreen-note {
+  display: none;
+}
+
+#fullscreen-button {
+  margin-top: 22px;
+  padding: 12px 18px;
+  border: 3px solid #a7ff32;
+  border-radius: 0;
+  color: #05060b;
+  background: #a7ff32;
+  box-shadow: 4px 4px 0 #38f6ff;
+  font: 900 clamp(13px, 4vw, 20px) "Courier New", monospace;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#fullscreen-note {
+  margin-top: 16px !important;
+  color: #ffffff9c;
+  font-size: clamp(9px, 2.7vw, 13px) !important;
+}
+
+.phone-turn {
+  color: #38f6ff;
+  font: 900 clamp(80px, 24vw, 140px) sans-serif;
+  line-height: .75;
+  transform: rotate(90deg);
+  animation: turn-phone 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes turn-phone {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(90deg); }
+}
+
+body.mobile-mode #touch-controls {
+  display: block;
+}
+
+@media (orientation: portrait) {
+  body.mobile-mode #orientation-lock { display: grid; }
+}
+
+@media (orientation: landscape) {
+  body.mobile-mode.fullscreen-prompt #orientation-lock { display: grid; }
+  body.mobile-mode.fullscreen-prompt .phone-turn,
+  body.mobile-mode.fullscreen-prompt .orientation-copy { display: none; }
+  body.mobile-mode.fullscreen-prompt .fullscreen-copy,
+  body.mobile-mode.fullscreen-prompt #fullscreen-button,
+  body.mobile-mode.fullscreen-prompt #fullscreen-note { display: block; }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  #game-shell { width: 100vw; }
+}

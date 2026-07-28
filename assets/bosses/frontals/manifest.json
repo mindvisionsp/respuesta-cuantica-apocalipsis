@@ -1,0 +1,12 @@
+{
+  "style": "16-bit arcade pixel art",
+  "facing": "three-quarter frontal, slightly right",
+  "transparentDirectory": "transparent",
+  "chromaSourceDirectory": "source",
+  "bosses": [
+    { "id": "don-rafael", "level": 1 },
+    { "id": "fans-fusionadas", "level": 2 },
+    { "id": "aaron-promotor", "level": 3 },
+    { "id": "oppenheimer-cuantico", "level": 4 }
+  ]
+}

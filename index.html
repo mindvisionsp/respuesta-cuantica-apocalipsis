@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#080912" />
+    <meta name="description" content="Respuesta Cuántica: El Concierto del Apocalipsis — beat 'em up retro para navegador." />
+    <title>Respuesta Cuántica: El Concierto del Apocalipsis</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="game-shell" aria-label="Respuesta Cuántica: El Concierto del Apocalipsis">
+      <canvas id="game" width="960" height="540" tabindex="0" aria-label="Pantalla del juego"></canvas>
+
+      <section id="touch-controls" aria-label="Controles táctiles">
+        <div id="joystick" role="application" aria-label="Joystick virtual de movimiento">
+          <div class="joystick-rings" aria-hidden="true"></div>
+          <div id="joystick-knob" aria-hidden="true"></div>
+        </div>
+        <div id="tap-hint" aria-hidden="true">TOCA LA PANTALLA<br />PARA GOLPEAR</div>
+        <button id="special-button" class="special" data-key="special" type="button" aria-label="Ataque especial" disabled>
+          <span aria-hidden="true">ϟ</span>
+        </button>
+      </section>
+
+      <button id="mute" type="button" aria-label="Activar o silenciar sonido">SONIDO: SÍ</button>
+    </main>
+
+    <section id="orientation-lock" role="dialog" aria-modal="true" aria-label="Preparar pantalla de juego">
+      <div class="phone-turn" aria-hidden="true">▯</div>
+      <div class="orientation-copy">
+        <h1>GIRA EL MÓVIL</h1>
+        <p>EL CONCIERTO DEL APOCALIPSIS<br />SE JUEGA EN HORIZONTAL</p>
+      </div>
+      <div class="fullscreen-copy">
+        <h1>PANTALLA COMPLETA</h1>
+        <p>PARA QUE NADA TAPE EL ESCENARIO</p>
+      </div>
+      <button id="fullscreen-button" type="button">TOCA PARA CONTINUAR</button>
+      <p id="fullscreen-note">EL NAVEGADOR PEDIRÁ PANTALLA COMPLETA</p>
+    </section>
+    <script src="game.js"></script>
+  </body>
+</html>
